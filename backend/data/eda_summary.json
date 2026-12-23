@@ -1,0 +1,515 @@
+{
+  "dataset_name": "UCI Appliances Energy Prediction (ID 374)",
+  "license": "CC BY 4.0 (Candanedo et al., 2017)",
+  "location_note": "Low-energy residential house, Stambruges, Belgium (Jan 11 - May 27, 2016).",
+  "labeling_status": {
+    "regression_target": "Labeled continuous target: Appliances (Wh per 10-min interval).",
+    "anomaly_target": "Unlabeled - no ground-truth anomaly column exists; solved via unsupervised Isolation Forest + LOF + MAD Z-Score.",
+    "cluster_target": "Unlabeled - solved via unsupervised K-Means, Agglomerative & DBSCAN."
+  },
+  "quality": {
+    "raw_rows": 19735,
+    "processed_rows": 19591,
+    "warmup_rows_dropped": 144,
+    "missing_values": 0,
+    "duplicates": 0,
+    "regular_10min_spacing": true,
+    "dropped_noise_columns": [
+      "rv1",
+      "rv2"
+    ],
+    "train_rows": 15672,
+    "test_rows": 3919,
+    "train_range": "2016-01-12 17:00 -> 2016-04-30 12:50",
+    "test_range": "2016-04-30 13:00 -> 2016-05-27 18:00"
+  },
+  "target_stats": {
+    "unit": "Wh per 10-minute interval",
+    "mean": 97.65,
+    "median": 60.0,
+    "std": 102.46,
+    "skewness": 3.4
+  },
+  "hourly_weekday_vs_weekend": [
+    {
+      "hour": "00:00",
+      "weekday_wh": 53.1,
+      "weekend_wh": 49.6
+    },
+    {
+      "hour": "01:00",
+      "weekday_wh": 50.8,
+      "weekend_wh": 49.6
+    },
+    {
+      "hour": "02:00",
+      "weekday_wh": 49.5,
+      "weekend_wh": 48.1
+    },
+    {
+      "hour": "03:00",
+      "weekday_wh": 48.2,
+      "weekend_wh": 48.6
+    },
+    {
+      "hour": "04:00",
+      "weekday_wh": 49.5,
+      "weekend_wh": 49.0
+    },
+    {
+      "hour": "05:00",
+      "weekday_wh": 54.5,
+      "weekend_wh": 48.3
+    },
+    {
+      "hour": "06:00",
+      "weekday_wh": 61.5,
+      "weekend_wh": 48.5
+    },
+    {
+      "hour": "07:00",
+      "weekday_wh": 82.1,
+      "weekend_wh": 70.2
+    },
+    {
+      "hour": "08:00",
+      "weekday_wh": 102.8,
+      "weekend_wh": 115.3
+    },
+    {
+      "hour": "09:00",
+      "weekday_wh": 107.9,
+      "weekend_wh": 127.1
+    },
+    {
+      "hour": "10:00",
+      "weekday_wh": 115.3,
+      "weekend_wh": 148.6
+    },
+    {
+      "hour": "11:00",
+      "weekday_wh": 123.4,
+      "weekend_wh": 160.2
+    },
+    {
+      "hour": "12:00",
+      "weekday_wh": 120.0,
+      "weekend_wh": 131.3
+    },
+    {
+      "hour": "13:00",
+      "weekday_wh": 119.1,
+      "weekend_wh": 138.6
+    },
+    {
+      "hour": "14:00",
+      "weekday_wh": 106.3,
+      "weekend_wh": 112.6
+    },
+    {
+      "hour": "15:00",
+      "weekday_wh": 105.5,
+      "weekend_wh": 108.6
+    },
+    {
+      "hour": "16:00",
+      "weekday_wh": 117.8,
+      "weekend_wh": 127.4
+    },
+    {
+      "hour": "17:00",
+      "weekday_wh": 164.4,
+      "weekend_wh": 156.1
+    },
+    {
+      "hour": "18:00",
+      "weekday_wh": 195.1,
+      "weekend_wh": 178.6
+    },
+    {
+      "hour": "19:00",
+      "weekday_wh": 143.4,
+      "weekend_wh": 141.5
+    },
+    {
+      "hour": "20:00",
+      "weekday_wh": 130.4,
+      "weekend_wh": 118.2
+    },
+    {
+      "hour": "21:00",
+      "weekday_wh": 93.7,
+      "weekend_wh": 103.4
+    },
+    {
+      "hour": "22:00",
+      "weekday_wh": 64.1,
+      "weekend_wh": 76.8
+    },
+    {
+      "hour": "23:00",
+      "weekday_wh": 56.7,
+      "weekend_wh": 57.7
+    }
+  ],
+  "heatmap_7x24": [
+    [
+      53.7,
+      52.7,
+      51.0,
+      50.2,
+      50.4,
+      54.8,
+      56.2,
+      71.4,
+      94.0,
+      96.1,
+      151.8,
+      178.4,
+      154.6,
+      178.0,
+      151.2,
+      166.1,
+      144.7,
+      197.3,
+      189.7,
+      143.3,
+      150.2,
+      99.8,
+      66.1,
+      63.7
+    ],
+    [
+      62.1,
+      50.4,
+      49.3,
+      47.7,
+      49.0,
+      60.7,
+      53.7,
+      83.7,
+      87.5,
+      75.7,
+      80.6,
+      76.7,
+      92.5,
+      99.1,
+      70.3,
+      78.2,
+      84.6,
+      164.2,
+      192.6,
+      155.3,
+      143.5,
+      90.6,
+      61.9,
+      64.2
+    ],
+    [
+      52.1,
+      52.6,
+      49.5,
+      48.4,
+      52.0,
+      55.1,
+      73.7,
+      72.2,
+      112.0,
+      116.2,
+      93.8,
+      75.8,
+      72.0,
+      80.8,
+      105.7,
+      89.4,
+      109.8,
+      133.2,
+      199.5,
+      149.4,
+      140.2,
+      102.4,
+      68.8,
+      53.8
+    ],
+    [
+      49.2,
+      49.4,
+      48.4,
+      46.8,
+      47.3,
+      53.1,
+      50.3,
+      78.8,
+      91.3,
+      98.7,
+      109.8,
+      115.2,
+      111.1,
+      95.3,
+      77.2,
+      71.0,
+      121.1,
+      179.7,
+      218.9,
+      140.4,
+      115.5,
+      90.9,
+      58.8,
+      52.1
+    ],
+    [
+      49.0,
+      48.9,
+      49.3,
+      48.2,
+      48.9,
+      49.3,
+      72.8,
+      104.2,
+      128.0,
+      150.8,
+      140.5,
+      171.3,
+      170.2,
+      144.2,
+      127.8,
+      124.3,
+      128.5,
+      149.6,
+      173.5,
+      127.5,
+      102.2,
+      84.8,
+      65.3,
+      49.8
+    ],
+    [
+      49.1,
+      48.2,
+      47.5,
+      47.7,
+      48.0,
+      46.4,
+      48.8,
+      68.2,
+      99.1,
+      121.0,
+      159.5,
+      181.9,
+      148.4,
+      168.2,
+      138.1,
+      134.8,
+      154.6,
+      162.2,
+      185.0,
+      152.0,
+      106.3,
+      95.6,
+      80.2,
+      59.1
+    ],
+    [
+      50.0,
+      51.1,
+      48.7,
+      49.5,
+      50.0,
+      50.3,
+      48.2,
+      72.3,
+      131.4,
+      133.3,
+      137.7,
+      138.5,
+      114.2,
+      108.9,
+      87.1,
+      82.4,
+      100.3,
+      150.0,
+      172.1,
+      131.0,
+      130.2,
+      111.2,
+      73.5,
+      56.2
+    ]
+  ],
+  "top_correlations": [
+    {
+      "feature": "lag_1_wh",
+      "corr": 0.754
+    },
+    {
+      "feature": "rolling_max_6_wh",
+      "corr": 0.608
+    },
+    {
+      "feature": "rolling_mean_6_wh",
+      "corr": 0.59
+    },
+    {
+      "feature": "rolling_std_6_wh",
+      "corr": 0.56
+    },
+    {
+      "feature": "lag_2_wh",
+      "corr": 0.536
+    },
+    {
+      "feature": "rolling_med_6_wh",
+      "corr": 0.535
+    },
+    {
+      "feature": "lag_3_wh",
+      "corr": 0.441
+    },
+    {
+      "feature": "lag_6_wh",
+      "corr": 0.327
+    },
+    {
+      "feature": "hour",
+      "corr": 0.217
+    },
+    {
+      "feature": "lag_144_wh",
+      "corr": 0.217
+    },
+    {
+      "feature": "lights_wh",
+      "corr": 0.197
+    },
+    {
+      "feature": "rh_outdoor_pct",
+      "corr": -0.153
+    },
+    {
+      "feature": "t_diff_in_out",
+      "corr": -0.102
+    },
+    {
+      "feature": "t_outdoor_c",
+      "corr": 0.1
+    },
+    {
+      "feature": "windspeed_ms",
+      "corr": 0.087
+    },
+    {
+      "feature": "t_indoor_c",
+      "corr": 0.056
+    },
+    {
+      "feature": "pressure_mm_hg",
+      "corr": -0.034
+    },
+    {
+      "feature": "rh_indoor_pct",
+      "corr": -0.021
+    },
+    {
+      "feature": "is_weekend",
+      "corr": 0.018
+    }
+  ],
+  "target_histogram": [
+    {
+      "range": "10-34",
+      "count": 1062
+    },
+    {
+      "range": "34-59",
+      "count": 6336
+    },
+    {
+      "range": "59-83",
+      "count": 6012
+    },
+    {
+      "range": "83-108",
+      "count": 1984
+    },
+    {
+      "range": "108-132",
+      "count": 1559
+    },
+    {
+      "range": "132-157",
+      "count": 364
+    },
+    {
+      "range": "157-182",
+      "count": 237
+    },
+    {
+      "range": "182-206",
+      "count": 141
+    },
+    {
+      "range": "206-231",
+      "count": 222
+    },
+    {
+      "range": "231-255",
+      "count": 158
+    },
+    {
+      "range": "255-280",
+      "count": 257
+    },
+    {
+      "range": "280-305",
+      "count": 141
+    },
+    {
+      "range": "305-329",
+      "count": 129
+    },
+    {
+      "range": "329-354",
+      "count": 189
+    },
+    {
+      "range": "354-378",
+      "count": 119
+    },
+    {
+      "range": "378-403",
+      "count": 145
+    },
+    {
+      "range": "403-427",
+      "count": 73
+    },
+    {
+      "range": "427-452",
+      "count": 80
+    },
+    {
+      "range": "452-477",
+      "count": 45
+    },
+    {
+      "range": "477-501",
+      "count": 51
+    },
+    {
+      "range": "501-526",
+      "count": 32
+    },
+    {
+      "range": "526-550",
+      "count": 36
+    },
+    {
+      "range": "550-575",
+      "count": 22
+    },
+    {
+      "range": "575-600",
+      "count": 197
+    }
+  ]
+}

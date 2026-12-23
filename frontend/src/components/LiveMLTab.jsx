@@ -99,7 +99,15 @@ export default function LiveMLTab({
     setPredBusy(true);
     setPredErr("");
     try {
-      const r = await runSinglePrediction(payload);
+      const cleanPayload = { ...payload };
+      if (
+        cleanPayload.actual_appliances_wh === "" ||
+        cleanPayload.actual_appliances_wh === null ||
+        Number.isNaN(Number(cleanPayload.actual_appliances_wh))
+      ) {
+        delete cleanPayload.actual_appliances_wh;
+      }
+      const r = await runSinglePrediction(cleanPayload);
       setPredRes(r);
     } catch (e) {
       setPredErr(e.message);
@@ -634,7 +642,7 @@ export default function LiveMLTab({
                 ["lights_wh", "Lights (Wh)", 0, 70, 5],
                 ["t_indoor_c", "Indoor (°C)", 10, 35, 0.5],
                 ["t_outdoor_c", "Outdoor (°C)", -5, 35, 0.5],
-                ["actual_appliances_wh", "Observed (Wh)", 0, 1100, 10],
+                ["actual_appliances_wh", "Observed (Wh, optional)", 0, 1100, 10],
               ].map(([k, lbl, min, max, step]) => (
                 <label className="ml-field" key={k}>
                   <span>{lbl}</span>
@@ -643,46 +651,26 @@ export default function LiveMLTab({
                     min={min}
                     max={max}
                     step={step}
-                    value={form[k]}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, [k]: Number(e.target.value) }))
-                    }
+                    placeholder={k === "actual_appliances_wh" ? "Leave blank to forecast only" : ""}
+                    value={form[k] === null || form[k] === undefined ? "" : form[k]}
+                    onChange={(e) => {
+                      const raw = e.target.value;
+                      setForm((f) => ({
+                        ...f,
+                        [k]:
+                          k === "actual_appliances_wh" && raw === ""
+                            ? ""
+                            : Number(raw),
+                      }));
+                    }}
                   />
                 </label>
               ))}
             </div>
             {predErr && <p className="ml-err">{predErr}</p>}
-            {predRes && (
-              <div className="ml-result">
-                <div className="row">
-                  <b>
-                    {predRes.predicted_wh} <small>Wh expected</small>
-                  </b>
-                  <span
-                    className={
-                      "ml-chip " +
-                      (predRes.is_anomaly
-                        ? predRes.anomaly_type === "high_spike"
-                          ? "red"
-                          : "blue"
-                        : "mint")
-                    }
-                  >
-                    {predRes.is_anomaly
-                      ? predRes.anomaly_type === "high_spike"
-                        ? "↑ High jump"
-                        : "↓ Low drop"
-                      : "Normal"}
-                  </span>
-                </div>
-                <p className="ml-muted">
-                  Normal range: {predRes.predicted_lower_wh}–
-                  {predRes.predicted_upper_wh} Wh · Habit: {predRes.cluster_name}
-                </p>
-                <p>{predRes.insight}</p>
-                <small>{predRes.recommended_action}</small>
-              </div>
-            )}
+            <p className="ml-muted">
+              Leave <strong>Observed</strong> blank for pure forecasting; otherwise Members 2 & 3 evaluate your entered reading.
+            </p>
           </article>
 
           <article className="panel ml-form">
@@ -781,6 +769,147 @@ export default function LiveMLTab({
               </>
             )}
           </article>
+
+          {predRes && (
+            <article className="panel ml-span2 ml-m3-wrap">
+              <div className="row">
+                <div>
+                  <h2>All 3 members' predictions on your input</h2>
+                  <p className="ml-muted">
+                    Every team member's saved .pkl model runs live on the values above ({predRes.effective_wh} Wh evaluated).
+                  </p>
+                </div>
+                <span className="ml-chip mint">
+                  {predRes.tou_label} · {predRes.tou_mult}×
+                </span>
+              </div>
+
+              <div
+                className="ml-m3-grid"
+                key={`${predRes.predicted_wh}-${predRes.effective_wh}-${predRes.cluster_id}`}
+              >
+                {/* Member 1: Forecasting */}
+                <div className="ml-m3-card">
+                  <div className="row">
+                    <span className="ml-m3-role">
+                      <span className="icon green sm"><Activity size={15} /></span>
+                      Member 1 · Forecasting
+                    </span>
+                    <span className="ml-chip mint">
+                      {sources.forecast === "pkl" ? "forecast_model.pkl" : "fallback"}
+                    </span>
+                  </div>
+                  <div className="ml-m3-val">
+                    <b>{predRes.predicted_wh} <small>Wh</small></b>
+                    <span className="ml-muted">
+                      ({fmtVal((predRes.predicted_wh * 6) / 1000, 2)} kW avg)
+                    </span>
+                  </div>
+                  <div className="ml-m3-rows">
+                    <div>
+                      <span>80% normal range</span>
+                      <strong>
+                        {predRes.predicted_lower_wh}–{predRes.predicted_upper_wh} Wh
+                      </strong>
+                    </div>
+                    <div>
+                      <span>vs your observed</span>
+                      <strong>
+                        {predRes.residual_wh !== null && predRes.residual_wh !== undefined
+                          ? `${predRes.residual_wh > 0 ? "+" : ""}${predRes.residual_wh} Wh`
+                          : "— (forecast only)"}
+                      </strong>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Member 2: Anomaly / Jump Detection */}
+                <div className="ml-m3-card">
+                  <div className="row">
+                    <span className="ml-m3-role">
+                      <span className="icon coral sm"><AlertTriangle size={15} /></span>
+                      Member 2 · Jump check
+                    </span>
+                    <span className="ml-chip mint">
+                      {sources.anomaly === "pkl" ? "anomaly_model.pkl" : "fallback"}
+                    </span>
+                  </div>
+                  <div className="ml-m3-val">
+                    <span
+                      className={
+                        "ml-chip lg " +
+                        (predRes.is_anomaly
+                          ? predRes.anomaly_type === "high_spike"
+                            ? "red"
+                            : "blue"
+                          : "mint")
+                      }
+                    >
+                      {predRes.is_anomaly
+                        ? predRes.anomaly_type === "high_spike"
+                          ? "↑ High jump"
+                          : predRes.anomaly_type === "low_drop"
+                            ? "↓ Low drop"
+                            : "Unusual pattern"
+                        : "Normal reading"}
+                    </span>
+                    <span className="ml-muted">
+                      Score {fmtVal(predRes.anomaly_score, 3)} / 1.0
+                    </span>
+                  </div>
+                  <div className="ml-bar">
+                    <span
+                      style={{
+                        width: `${Math.min(100, Math.max(4, (predRes.anomaly_score || 0) * 100))}%`,
+                        background: predRes.is_anomaly
+                          ? predRes.anomaly_type === "high_spike"
+                            ? "#d65545"
+                            : "#3a70d1"
+                          : "#09b57c",
+                      }}
+                    />
+                  </div>
+                  <small className="ml-muted">{predRes.anomaly_reason}</small>
+                </div>
+
+                {/* Member 3: Usage Habit Clustering */}
+                <div className="ml-m3-card">
+                  <div className="row">
+                    <span className="ml-m3-role">
+                      <span className="icon blue sm"><Cpu size={15} /></span>
+                      Member 3 · Habit group
+                    </span>
+                    <span className="ml-chip mint">
+                      {sources.cluster === "pkl" ? "cluster_model.pkl" : "fallback"}
+                    </span>
+                  </div>
+                  <div className="ml-m3-val">
+                    <span className="ml-m3-dot-name">
+                      <i
+                        className="ml-dot"
+                        style={{ background: predRes.cluster_color || "#09b57c" }}
+                      />
+                      <b>{predRes.cluster_name}</b>
+                    </span>
+                  </div>
+                  <div className="ml-m3-rows">
+                    <div>
+                      <span>Assigned group</span>
+                      <strong>Cluster #{predRes.cluster_id}</strong>
+                    </div>
+                  </div>
+                  <small className="ml-muted">{predRes.cluster_description}</small>
+                </div>
+              </div>
+
+              <div className="ml-result">
+                <p>
+                  <strong>Summary:</strong> {predRes.insight}
+                </p>
+                <small>{predRes.recommended_action}</small>
+              </div>
+            </article>
+          )}
         </div>
       )}
 

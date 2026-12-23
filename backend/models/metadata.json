@@ -1,0 +1,82 @@
+{
+  "forecast_features": [
+    "hour_sin",
+    "hour_cos",
+    "nsm_sin",
+    "nsm_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_weekend",
+    "lights_wh",
+    "t_indoor_c",
+    "rh_indoor_pct",
+    "t_outdoor_c",
+    "rh_outdoor_pct",
+    "t_diff_in_out",
+    "rh_diff_in_out",
+    "windspeed_ms",
+    "pressure_mm_hg",
+    "visibility_km",
+    "t_dewpoint_c",
+    "lag_1_wh",
+    "lag_2_wh",
+    "lag_3_wh",
+    "lag_6_wh",
+    "lag_144_wh",
+    "lag_diff_1_2",
+    "rolling_mean_6_wh",
+    "rolling_med_6_wh",
+    "rolling_max_6_wh",
+    "rolling_std_6_wh",
+    "rolling_mean_18_wh",
+    "lag_delta_1_mean6"
+  ],
+  "anomaly_features": [
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "log_appliances_wh",
+    "residual_wh",
+    "abs_residual_wh",
+    "rolling_mean_6_wh",
+    "ratio_to_baseline"
+  ],
+  "cluster_features": [
+    "hour_sin",
+    "hour_cos",
+    "log_appliances_wh",
+    "log_lights_wh"
+  ],
+  "cluster_labels": {
+    "2": {
+      "name": "Low Quiet Baseline",
+      "description": "Lowest average electricity load, typical of overnight or unoccupied windows. (avg 52.7 Wh, lights 0.1 Wh)",
+      "color": "#10b981"
+    },
+    "1": {
+      "name": "Steady Daytime Baseline",
+      "description": "Low-to-moderate baseline demand with lighting off. (avg 54.0 Wh, lights 0.0 Wh)",
+      "color": "#34d399"
+    },
+    "0": {
+      "name": "Moderate Unlit Load",
+      "description": "Mid-tier appliance consumption occurring without active lighting. (avg 76.8 Wh, lights 0.0 Wh)",
+      "color": "#94a3b8"
+    },
+    "4": {
+      "name": "Light-Assisted Moderate",
+      "description": "Moderate appliance draw overlapping active lighting. (avg 85.3 Wh, lights 15.5 Wh)",
+      "color": "#cbd5e1"
+    },
+    "3": {
+      "name": "Active Lighting & Peak",
+      "description": "Elevated demand with frequent lighting and occupancy. (avg 107.3 Wh, lights 17.9 Wh)",
+      "color": "#f59e0b"
+    },
+    "5": {
+      "name": "High-Intensity Load",
+      "description": "Upper-tier energy intervals suitable for peak-shifting review. (avg 366.7 Wh, lights 4.9 Wh)",
+      "color": "#ef4444"
+    }
+  }
+}

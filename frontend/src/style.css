@@ -1387,3 +1387,281 @@ footer {
     justify-content: space-between;
   }
 }
+
+/* --- All 3 Team Members Side-by-Side Predictions --- */
+.ml-m3-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ml-m3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.ml-m3-card {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ml-m3-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--ink);
+}
+.ml-m3-val {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ml-m3-val b {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.ml-m3-dot-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.ml-m3-dot-name b {
+  font-size: 19px;
+}
+.ml-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex: none;
+  border: none;
+  margin: 0;
+}
+.ml-m3-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.ml-m3-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ml-m3-rows span {
+  color: var(--muted);
+}
+.ml-m3-rows strong,
+.ml-muted strong,
+.ml-result strong {
+  display: inline;
+  font-size: inherit;
+  letter-spacing: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ml-chip.lg {
+  font-size: 13px;
+  padding: 6px 12px;
+}
+@media (max-width: 980px) {
+  .ml-m3-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Purposeful smooth animations (GPU-composited; disabled under prefers-reduced-motion) --- */
+@keyframes viewFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes pinFloat {
+  0%, 100% {
+    transform: translateY(-50%);
+  }
+  50% {
+    transform: translateY(calc(-50% - 4px));
+  }
+}
+@keyframes nodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.85;
+  }
+}
+@keyframes houseAura {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+@keyframes spikeRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(214, 85, 69, 0.42), 0 4px 12px rgba(184, 50, 54, 0.14);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(214, 85, 69, 0), 0 4px 12px rgba(184, 50, 54, 0.14);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(214, 85, 69, 0), 0 4px 12px rgba(184, 50, 54, 0.14);
+  }
+}
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes toastRise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes menuDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.view-enter {
+  animation: viewFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.house-glow {
+  position: absolute;
+  left: 24%;
+  top: 10%;
+  width: 52%;
+  height: 76%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(28px);
+  transition: background 0.6s ease;
+  animation: houseAura 5.5s ease-in-out infinite;
+}
+.house-glow.day {
+  background: radial-gradient(circle, rgba(255, 206, 86, 0.28), rgba(9, 181, 124, 0.18) 55%, transparent 78%);
+}
+.house-glow.night {
+  background: radial-gradient(circle, rgba(83, 142, 242, 0.26), rgba(9, 181, 124, 0.08) 60%, transparent 80%);
+}
+.pin.solar {
+  animation: pinFloat 4.2s ease-in-out infinite;
+}
+.pin.home {
+  animation: pinFloat 4.8s ease-in-out 0.7s infinite;
+}
+.pin.grid {
+  animation: pinFloat 5.2s ease-in-out 1.4s infinite;
+}
+.node-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodePulse 2.4s ease-in-out infinite;
+}
+.spike-pill {
+  animation: spikeRing 2.1s ease-out infinite;
+}
+.choice-menu {
+  animation: menuDrop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ask-drawer {
+  animation: drawerIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.modal {
+  animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.eco-toast {
+  animation: toastRise 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ml-kpis > .ml-kpi,
+.ml-m3-grid > .ml-m3-card,
+.room-grid > .room-card {
+  animation: cardRise 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ml-kpis > .ml-kpi:nth-child(2),
+.ml-m3-grid > .ml-m3-card:nth-child(2),
+.room-grid > .room-card:nth-child(2) {
+  animation-delay: 55ms;
+}
+.ml-kpis > .ml-kpi:nth-child(3),
+.ml-m3-grid > .ml-m3-card:nth-child(3),
+.room-grid > .room-card:nth-child(3) {
+  animation-delay: 110ms;
+}
+.ml-kpis > .ml-kpi:nth-child(4),
+.room-grid > .room-card:nth-child(4) {
+  animation-delay: 165ms;
+}
+.ml-bar > span {
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.panel,
+.ml-m3-card,
+.room-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ml-m3-card:hover,
+.room-card:hover {
+  transform: translateY(-2px);
+  border-color: #00895e55;
+  box-shadow: 0 8px 20px rgba(10, 48, 38, 0.06);
+}

@@ -564,7 +564,7 @@ export default function App() {
         </section>
       </header>
 
-      <main>
+            <main key={`${tab}-${realActive ? "r" : "s"}`} className="view-enter">
         <div className="heading">
           <h1>
             {
@@ -652,34 +652,62 @@ export default function App() {
                   }
                 >
                   <div className="visual">
+                    <div
+                      className={"house-glow " + (day ? "day" : "night")}
+                      aria-hidden="true"
+                    />
                     <img
                       src="/house.webp"
                       alt="A home with rooftop solar panels and an electric car"
                     />
                     <svg viewBox="0 0 720 380" aria-hidden="true">
                       {[
-                        [1, "M150 85 H295 L360 105", "#efa522"],
-                        [1, "M570 211 H488 L412 178", "#08af78"],
-                        [1, "M150 280 H224 L279 225", "#538ef2"],
-                      ].map(([, d, c], i) => (
-                        <g key={d} stroke={c} fill="none">
-                          <path d={d} strokeWidth="2" opacity=".6" />
-                          <path
-                            d={d}
-                            strokeWidth="4"
-                            strokeLinecap="round"
-                            className={"flow " + (i === 2 && exporting ? "out" : "")}
-                          />
-                          <circle
-                            cx={[360, 412, 279][i]}
-                            cy={[105, 178, 225][i]}
-                            r="6"
-                            fill={c}
-                            stroke="white"
-                            strokeWidth="3"
-                          />
-                        </g>
-                      ))}
+                        [
+                          realActive ? realNow?.pred_kw || 0.4 : simNow.solar,
+                          "M150 85 H295 L360 105",
+                          "#efa522",
+                        ],
+                        [
+                          realActive ? realNow?.total_kw || 0.4 : simNow.usage,
+                          "M570 211 H488 L412 178",
+                          "#08af78",
+                        ],
+                        [
+                          realActive
+                            ? realNow?.total_kw || 0.4
+                            : Math.abs(simNow.grid),
+                          "M150 280 H224 L279 225",
+                          "#538ef2",
+                        ],
+                      ].map(([mag, d, c], i) => {
+                        const dur = Math.max(
+                          0.45,
+                          Math.min(1.8, 1.5 - Math.min(mag, 6) * 0.17),
+                        ).toFixed(2);
+                        return (
+                          <g key={d} stroke={c} fill="none">
+                            <path d={d} strokeWidth="2" opacity=".6" />
+                            <path
+                              d={d}
+                              strokeWidth="4"
+                              strokeLinecap="round"
+                              style={{ animationDuration: `${dur}s` }}
+                              className={
+                                "flow " + (i === 2 && exporting ? "out" : "")
+                              }
+                            />
+                            <circle
+                              cx={[360, 412, 279][i]}
+                              cy={[105, 178, 225][i]}
+                              r="6"
+                              fill={c}
+                              stroke="white"
+                              strokeWidth="3"
+                              className="node-pulse"
+                            />
+                          </g>
+                        );
+                      })}
                     </svg>
                     <span className="pin solar">
                       <PinTopIco />
